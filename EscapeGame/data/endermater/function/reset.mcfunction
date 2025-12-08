@@ -16,13 +16,10 @@ scoreboard objectives add goldChest dummy
 
 # チェスト位置をランダムに決定
 # copperChest に 1〜12 の乱数
-execute store result score @s copperChest run data get entity @s UUID[0] 12
-scoreboard players add @s copperChest 1
+execute as @a run execute store result score @s copperChest run random value 1..12
 
 # ironChest に 1〜12 の乱数
-execute store result score @s ironChest run data get entity @s UUID[1] 12
-scoreboard players add @s ironChest 1
+execute as @a run execute store result score @s ironChest run random value 1..12
 
 # goldChest に 1〜12 の乱数
-execute store result score @s goldChest run data get entity @s UUID[2] 12
-scoreboard players add @s goldChest 1
+execute as @a run execute store result score @s goldChest run random value 1..12
