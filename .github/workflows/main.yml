@@ -1,0 +1,26 @@
+name: Build Datapack Zip
+
+on:
+  push:
+    tags:
+      - 'v*'   # v1.0.0 のようなタグをプッシュした時に実行
+  workflow_dispatch: # 手動実行も可能
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create zip
+        run: |
+          cd EscapeGame
+          zip -r ../EscapeGame.zip pack.mcmeta data
+
+      - name: Upload Release Asset
+        uses: softprops/action-gh-release@v1
+        with:
+          files: EscapeGame.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
