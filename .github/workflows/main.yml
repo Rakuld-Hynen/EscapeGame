@@ -15,12 +15,12 @@ jobs:
 
       - name: Create zip
         run: |
-          cd escapegame
-          zip -r ../escapegame.zip pack.mcmeta data
+          cd EscapeGame
+          zip -r ../EscapeGame.zip pack.mcmeta data
 
       - name: Upload Release Asset
         uses: softprops/action-gh-release@v1
         with:
-          files: escapegame.zip
+          files: EscapeGame.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
